@@ -34,7 +34,7 @@ READING = {
     'md5sig_server.c': ('平台实验', 'Linux TCP_MD5SIG；含固定配置，需独立实验环境'),
     'mutex.c': ('阅读', '互斥锁计数练习；长循环，未纳入自动测试'),
     'news_receiver.c': ('平台实验', '组播接收；依赖路由、网卡和组播成员配置'),
-    'news_receiver_brd.c': ('平台实验', '广播接收；依赖网段和接口配置'),
+    'news_receiver_brd.c': ('平台实验', '广播接收；只需端口，不加入组播；依赖网段和接口配置'),
     'news_sender.c': ('平台实验', '组播发送；依赖 news.txt、TTL 和组播路由'),
     'news_sender_brd.c': ('平台实验', '广播发送；依赖 news.txt 和广播接口'),
     'opt_client.c': ('平台实验', '自定义 IP 选项；需核对平台、参数和网络权限'),

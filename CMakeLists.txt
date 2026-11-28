@@ -129,6 +129,8 @@ if(BUILD_TESTING)
             --bin-dir "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" --case tls --openssl "${OPENSSL_COMMAND}")
     endif()
     add_test(NAME documentation COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/catalog.py" --check)
+    add_test(NAME legacy-news COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/legacy_news.py"
+        --cc "${CMAKE_C_COMPILER}")
     get_property(all_tests DIRECTORY PROPERTY TESTS)
     set_tests_properties(${all_tests} PROPERTIES TIMEOUT 60
         FAIL_REGULAR_EXPRESSION "AddressSanitizer;UndefinedBehaviorSanitizer;runtime error:;LeakSanitizer")
