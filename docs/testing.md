@@ -19,7 +19,7 @@ ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
   ctest --test-dir build-asan --output-on-failure --parallel 2
 ```
 
-CI 的 Linux GCC 普通构建、Linux Clang ASan/UBSan 和 macOS Clang ASan/UBSan 都开启 TLS / libevent；Linux Clang 另外开启泄漏检查。Linux 完整配置有 24 组 CTest，macOS 完整配置有 21 组；关闭两个可选依赖后分别为 21 / 18 组。测试数包含文档检查；每个集成测试包含多个连接与故障场景。
+CI 的 Linux GCC 普通构建、Linux Clang ASan/UBSan 和 macOS Clang ASan/UBSan 都开启 TLS / libevent；Linux Clang 另外开启泄漏检查。Linux 完整配置有 25 组 CTest，macOS 完整配置有 22 组；关闭两个可选依赖后分别为 22 / 19 组。测试数包含文档和历史组播 / 广播示例检查；每个集成测试包含多个连接与故障场景。
 
 ## 覆盖场景
 
@@ -36,6 +36,7 @@ CI 的 Linux GCC 普通构建、Linux Clang ASan/UBSan 和 macOS Clang ASan/UBSa
 | 聊天室 | 多连接注册、片段合并、广播行不交错、客户端 EOF 退出 |
 | 算术通信 | 分段请求、无效数量 / 操作符、截断、int32 溢出、标准输入错误 |
 | TLS | 临时 CA / 证书、DNS + SNI、IP SAN、不可信根、名称错误、超时、256 KiB 以上二进制响应 |
+| 历史组播 / 广播 | 发送文件末尾不重复、发送失败可见、广播接收按端口监听并实时输出 |
 | 文档 | 全部 66 个原始 C 文件有索引、目标唯一、文档链接有效、生成索引同步 |
 
 集成测试只连接 `127.0.0.1` / `::1`，使用系统分配的临时端口，不请求公网 TLS / DNS 服务，不要求 root 权限，不修改系统配置。UDP 大包在 Linux 使用 65000 字节，macOS 使用 8000 字节以适应系统默认限制。IPv6 不可用时只略过 IPv6 场景。

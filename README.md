@@ -66,6 +66,6 @@ ctest --test-dir build-core --output-on-failure
 
 ## 验证范围
 
-CI 在 Linux GCC、Linux Clang 和 macOS Clang 上编译并测试，包含 AddressSanitizer / UndefinedBehaviorSanitizer 检查。完整 Linux 构建有 24 组 CTest 检查，macOS 有 21 组；通信测试只使用本机回环地址和临时端口。
+CI 在 Linux GCC、Linux Clang 和 macOS Clang 上编译并测试，包含 AddressSanitizer / UndefinedBehaviorSanitizer 检查。完整 Linux 构建有 25 组 CTest 检查，macOS 有 22 组；通信测试只使用本机回环地址和临时端口。
 
 历史地址转换、信号、组播、广播、TCP MD5 与 IP 选项实验仍保留为阅读材料；3 个空白草稿也已明确标注。它们未纳入当前自动构建，请先查看[索引中的平台与状态](docs/catalog.md)。
