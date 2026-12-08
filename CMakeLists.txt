@@ -131,6 +131,9 @@ if(BUILD_TESTING)
     add_test(NAME documentation COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/catalog.py" --check)
     add_test(NAME legacy-news COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/legacy_news.py"
         --cc "${CMAKE_C_COMPILER}")
+    # The legacy examples share the loopback UDP stack; keep their fixture
+    # isolated from the other socket integration tests when CTest is parallel.
+    set_tests_properties(legacy-news PROPERTIES RUN_SERIAL TRUE)
     get_property(all_tests DIRECTORY PROPERTY TESTS)
     set_tests_properties(${all_tests} PROPERTIES TIMEOUT 60
         FAIL_REGULAR_EXPRESSION "AddressSanitizer;UndefinedBehaviorSanitizer;runtime error:;LeakSanitizer")

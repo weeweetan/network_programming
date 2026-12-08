@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile and exercise the retained multicast/broadcast learning examples."""
 import argparse
+import selectors
 import socket
 import subprocess
 import tempfile
@@ -34,6 +35,25 @@ def sender_check(binary, directory):
             process.wait(timeout=3)
 
 
+def read_line(process, label, timeout=6):
+    """Read one complete line without hanging when the receiver fails early."""
+    selector = selectors.DefaultSelector()
+    try:
+        selector.register(process.stdout, selectors.EVENT_READ)
+        if not selector.select(timeout):
+            status = process.poll()
+            state = f'exited with status {status}' if status is not None else 'still running'
+            raise AssertionError(f'{label} produced no output within {timeout}s ({state})')
+        line = process.stdout.readline()
+        if not line:
+            status = process.poll()
+            state = f'exited with status {status}' if status is not None else 'closed stdout'
+            raise AssertionError(f'{label} closed stdout before producing a line ({state})')
+        return line
+    finally:
+        selector.close()
+
+
 def receiver_check(binary):
     probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     probe.bind(('127.0.0.1', 0))
@@ -43,12 +63,15 @@ def receiver_check(binary):
         [str(binary), str(port)], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     )
     try:
-        time.sleep(0.2)
+        # Give the child time to bind before the first datagram.  The retained
+        # example has no readiness handshake, so this avoids dropping the
+        # packet during process startup while read_line bounds later failures.
+        time.sleep(1.0)
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sender:
             sender.sendto(b'first\n', ('127.0.0.1', port))
+            assert read_line(process, 'broadcast receiver') == b'first\n'
             sender.sendto(b'second\n', ('127.0.0.1', port))
-        assert process.stdout.readline() == b'first\n'
-        assert process.stdout.readline() == b'second\n'
+            assert read_line(process, 'broadcast receiver') == b'second\n'
     finally:
         process.terminate()
         process.wait(timeout=3)
